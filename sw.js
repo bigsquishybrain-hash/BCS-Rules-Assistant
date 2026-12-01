@@ -1,0 +1,11 @@
+const VERSION = "bcs-rules-v2026.12.01.1";
+const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const CHARTS = ["charts/BCSTablesv2_0-1.webp", "charts/BCSTablesv2_0-2.webp", "charts/BCSTablesv2_0-3.webp", "charts/BCSTablesv2_0-4.webp", "charts/BC_Air_and_Repl_Tables-1.webp", "charts/LBAlliedTables-1.webp", "charts/LBAlliedTables-2.webp", "charts/LBAlliedTables-3.webp", "charts/LBAlliedTables-4.webp", "charts/LBAlliedTables-5.webp", "charts/LBAlliedTables-6.webp", "charts/LBAlliedTables-7.webp", "charts/LBAlliedTables-8.webp", "charts/LBAxisTables-1.webp", "charts/LBAxisTables-2.webp", "charts/LBAxisTables-3.webp", "charts/LBAxisTables-4.webp", "charts/LB_Terrain_Weather-1.webp", "charts/PLSAxisBook-1.webp", "charts/PLSAxisBook-2.webp", "charts/PLSAxisBook-3.webp", "charts/PLSAxisBook-4.webp", "charts/PLSAxisBook-5.webp", "charts/PLSAxisBook-6.webp", "charts/PLSAxisBook-7.webp", "charts/PLSAxisBook-8.webp", "charts/PLSAxisDisplay-1.webp", "charts/PLSSovietBook-1.webp", "charts/PLSSovietBook-2.webp", "charts/PLSSovietBook-3.webp", "charts/PLSSovietBook-4.webp", "charts/PLSSovietDisplay-1.webp", "charts/VoT_Updated_TEC-1.webp", "charts/VoT_Updated_TEC-2.webp"];
+self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()).then(() => caches.open(VERSION)).then(c => c.addAll(CHARTS).catch(() => {}))); });
+self.addEventListener("fetch", e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== "GET" || u.origin !== location.origin) return;
+  if (e.request.mode === "navigate") { e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(VERSION).then(c => c.put("index.html", cp)); return r; }).catch(() => caches.match("index.html"))); return; }
+  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => { if (r.ok) { const cp = r.clone(); caches.open(VERSION).then(c => c.put(e.request, cp)); } return r; })));
+});
