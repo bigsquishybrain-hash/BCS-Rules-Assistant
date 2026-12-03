@@ -150,10 +150,12 @@ textarea.ask{width:100%;min-height:90px;resize:vertical}
 @keyframes flash{0%{background:var(--hit)}100%{background:transparent}}
 @media (max-width:560px){.rail button{font-size:.7rem}.rail button span{display:none}.rail.act{grid-template-columns:repeat(5,1fr)}}
 </style>
+<style id="homelink-css">.homelink{flex:none;display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border:1px solid currentColor;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;color:inherit;opacity:.85;white-space:nowrap}.homelink:hover{opacity:1}</style>
 </head>
 <body>
 <header>
   <div class="top">
+    <a class="homelink" href="https://bigsquishybrain-hash.github.io/Rules-Desk/" title="Back to the Rules Desk launcher">&#8592; All games</a>
     <h1>BCS Rules Assistant<small id="srcnote"></small></h1>
     <label class="modpick">Game <select id="modSel" aria-label="Game"></select></label>
     <span class="spacer"></span>
@@ -1068,6 +1070,7 @@ window.BCS = { resolve: resolve, inPlay: inPlay, namedBy: namedBy, searchInPlay:
 </script>
 <script>
 if("serviceWorker" in navigator && location.protocol === "https:"){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
+if("serviceWorker" in navigator){ var __hadSW = !!navigator.serviceWorker.controller, __rl = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if(__hadSW && !__rl){ __rl = true; location.reload(); } }); }
 </script>
 </body>
 </html>
